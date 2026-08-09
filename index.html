@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Special Someone 💗</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      max-width: 500px;
+      text-align: center;
+      backdrop-filter: blur(5px);
+      z-index: 10;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+    h1 {
+      color: #e91e63;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+    .poem {
+      font-style: italic;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-size: 0.95rem;
+      white-space: pre-line;
+      background: #fff5f7;
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 4px solid #e91e63;
+    }
+    .btn {
+      background: #e91e63;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: #d81b60;
+    }
+    .reply-message {
+      margin-top: 20px;
+      display: none;
+      color: #ad1457;
+      font-weight: 600;
+      font-size: 1.1rem;
+      animation: popup 0.5s ease-out forwards;
+    }
+    
+    /* Floating Hearts Animation */
+    .heart {
+      position: absolute;
+      color: #ff4081;
+      font-size: 20px;
+      user-select: none;
+      pointer-events: none;
+      animation: float 4s linear infinite;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popup {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>You Make My Days Brighter 💖</h1>
+    
+    <div class="poem">
+"You came into my life like a little ray,
+Making ordinary moments brighter each day.
+With every laugh and every silly fight,
+You somehow make everything feel right...
+
+No fancy words could ever explain,
+How much happiness you bring again and again."
+    </div>
+
+    <button class="btn" onclick="showSurprise()">Click For My Surprise 🎁</button>
+
+    <div class="reply-message" id="reply">
+      Aapki yeh kavita ne mera dil jeet liya! ❤️<br>
+      Thank you for being my light and making every ordinary day so special. <br>
+      <strong>I love you! 💖✨</strong>
+    </div>
+  </div>
+
+  <script>
+    // Create Floating Hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 300);
+
+    // Show Surprise Action
+    function showSurprise() {
+      const reply = document.getElementById('reply');
+      reply.style.display = 'block';
+      
+      // Extra burst of hearts when clicked
+      for(let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 50);
+      }
+    }
+  </script>
+</body>
+</html>
+
